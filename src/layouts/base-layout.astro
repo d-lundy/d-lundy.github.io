@@ -1,0 +1,110 @@
+---
+import ThemeToggle from "@components/theme-toggle";
+import "@styles/global.css";
+
+interface Props {
+  description: string;
+  title: string;
+  /** Unset on the home page, where the title is already the site name. */
+  suffixSiteName?: boolean;
+}
+
+const { description, title, suffixSiteName = true } = Astro.props;
+
+const SITE_NAME = "Daniel Lundy";
+const fullTitle = suffixSiteName && title !== SITE_NAME ? `${title} / ${SITE_NAME}` : title;
+
+const nav = [
+  { href: "/", label: "Blog" },
+  { href: "/about/", label: "About" },
+];
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+
+const canonical = new URL(path, Astro.site);
+const year = new Date().getFullYear();
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+
+    <!-- Figtree carries the UI and reading surface; IBM Plex Mono is code and metadata only. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>{fullTitle}</title>
+
+    {/* Resolve the theme before first paint so there is no flash of the wrong theme. */}
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        try {
+          const stored = localStorage.getItem("dl_theme");
+          if (stored === "light" || stored === "dark") {
+            root.classList.toggle("light", stored === "light");
+          } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+            root.classList.add("light");
+          }
+        } catch {
+          /* localStorage unavailable (private mode) - fall back to dark. */
+        }
+        // Enable colour transitions only after the initial theme is settled,
+        // otherwise the first paint animates from dark to light.
+        requestAnimationFrame(() => {
+          setTimeout(() => root.classList.add("theme-animated"), 80);
+        });
+      })();
+    </script>
+  </head>
+
+  <body>
+    <div class="mx-auto flex min-h-dvh max-w-[62rem] flex-col px-5 sm:px-8">
+      <!-- Nav on the left, theme toggle pushed to the far right. -->
+      <header class="enter flex shrink-0 items-center justify-between gap-6 py-7 sm:gap-8">
+        <nav aria-label="Primary">
+          <ul class="flex items-center gap-6 sm:gap-8">
+            {
+              nav.map((item) => (
+                <li>
+                  <a
+                    aria-current={isCurrent(item.href) ? "page" : undefined}
+                    class="nav-link"
+                    href={item.href}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+
+        <ThemeToggle client:load />
+      </header>
+
+      <main class="grow pt-6 pb-20">
+        <slot />
+      </main>
+
+      <footer class="shrink-0 border-t border-border py-7">
+        <p class="meta">{year} Daniel Lundy</p>
+      </footer>
+    </div>
+  </body>
+</html>

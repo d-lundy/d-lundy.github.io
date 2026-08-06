@@ -1,0 +1,26 @@
+---
+import ProfileCard from "@components/profile-card";
+import BaseLayout from "@layouts/base-layout.astro";
+
+const about = [
+  "Chief Technology Officer at Scrap Dragon Software with experience building scalable software solutions.",
+  "Most of that is .NET on Azure, with TypeScript and React on the front end and Docker holding it together. It is a small team, which means nobody gets to specialise.",
+];
+---
+
+<BaseLayout
+  description="Daniel Lundy, Chief Technology Officer at Scrap Dragon Software, working in .NET, Azure and TypeScript."
+  title="About"
+>
+  <ProfileCard
+    aboutMe={about}
+    email="mailto:daniel.lundy@scrapdragon.com"
+    github="https://github.com/d-lundy"
+    linkedin="https://www.linkedin.com/in/daniel-lundy-7267a279/"
+    name="Daniel Lundy"
+    position="CTO at Scrap Dragon Software"
+    profileImage="/images/profile.png"
+    skills={[".NET", "TypeScript", "Azure", "Docker", "React"]}
+    xcom="https://x.com/dlundy_dev"
+  />
+</BaseLayout>
