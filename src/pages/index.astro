@@ -1,39 +1,38 @@
 ---
-// src/pages/index.astro
+import PostList from "@components/post-list";
+import BaseLayout from "@layouts/base-layout.astro";
+import { getPosts } from "@lib/posts";
 
-import "@styles/global.css";
-import BaseLayout from "@layouts/base-layout.svelte";
-import Card from "@components/card.svelte";
-
+const posts = await getPosts();
+const count = posts.length;
+const countLabel = `${count} ${count === 1 ? "article" : "articles"}`;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<meta name="description" content="Daniel Lundy's GitHub Page Portfolio" />
-		<!-- FAVICON-->
-		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-		<!-- GOOGLE FONTS -->
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;600&display=swap" rel="stylesheet" />
-		<!-- CDN ICON BOOTSTRAP 5 -->
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" />
-		<title>d-lundy-github-io</title>
-	</head>
-	<body class="text-muted">
-		<BaseLayout>
-			<Card client:load
-				profileImage="/images/profile.png"
-				name="Daniel Lundy"
-				position="CTO @ Scrap Dragon Software | Software Engineer"
-				aboutMe={`Chief Technology Officer at Scrap Dragon Software with experience building scalable software solutions`}
-				skills={["C#", ".NET", "Azure", "Docker", "JavaScript", "TypeScript"]}
-				linkedin="https://www.linkedin.com/in/daniel-lundy-7267a279/"
-				github="https://github.com/d-lundy"
-				xcom="https://x.com/dlundy_dev"
-				email="mailto:daniel.lundy@scrapdragon.com"
-			/>
-		</BaseLayout>
-	</body>
-</html>
+<BaseLayout
+  description="Writing by Daniel Lundy, CTO at Scrap Dragon Software."
+  suffixSiteName={false}
+  title="Daniel Lundy"
+>
+  {/*
+    The visible page opens straight into the post list; the nav already says
+    Blog, so a matching h1 was redundant. Kept as screen-reader-only text so the
+    document still has exactly one h1 for assistive tech and search engines.
+  */}
+  <h1 class="sr-only">Blog</h1>
+
+  <!--
+    Each section opens with a rule, a title and a right-aligned count on the same
+    baseline. That repeated header is what gives the page its rhythm as posts are
+    added, rather than one undifferentiated list.
+  -->
+  <section class="mt-2">
+    <div class="section-head enter">
+      <h2 class="section-title">Latest</h2>
+      <p class="meta">{countLabel}</p>
+    </div>
+
+    <div class="mt-7">
+      <PostList posts={posts} startIndex={1} />
+    </div>
+  </section>
+</BaseLayout>

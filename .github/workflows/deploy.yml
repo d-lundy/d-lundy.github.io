@@ -21,8 +21,11 @@ jobs:
       - name: Install and build with Astro
         uses: withastro/action@v5
         with:
-          package-manager: bun@latest
-          build-cmd: bun run build
+          # No package-manager pin: the action detects pnpm from pnpm-lock.yaml,
+          # and the version comes from the packageManager field in package.json.
+          # Pinning pnpm@latest here would drift from that field on the next
+          # pnpm release and fail the build.
+          build-cmd: pnpm run build
 
   deploy:
     name: Deploy

@@ -13,20 +13,28 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v6
 
-      - name: Install Bun
-        uses: oven-sh/setup-bun@v2
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Install Node
+        uses: actions/setup-node@v4
         with:
-          bun-version: latest
+          # Astro 7 requires >=22.12. 24 matches withastro/action's default and
+          # is comfortably past the Node release that strips TS types by default,
+          # which the .ts oxlint/oxfmt configs rely on.
+          node-version: 24
+          cache: pnpm
 
       - name: Install dependencies
-        run: bun install
+        run: pnpm install --frozen-lockfile
 
-      - name: Lint (Bun)
-        run: bun run lint
+      # `ultracite check` runs oxfmt (format), oxlint (lint) and tsgolint
+      # (type-check) in one pass - see options.typeAware in oxlint.config.ts.
+      - name: Lint, format and type-check
+        run: pnpm run check
 
-
-      - name: Build Astro site (Bun)
-        run: bun run build
+      - name: Build Astro site
+        run: pnpm run build
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4

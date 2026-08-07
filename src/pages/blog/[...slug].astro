@@ -1,0 +1,74 @@
+---
+import { ArrowLeftIcon } from "@phosphor-icons/react";
+import type { CollectionEntry } from "astro:content";
+import { getCollection, render } from "astro:content";
+
+import BaseLayout from "@layouts/base-layout.astro";
+import { formatLong } from "@lib/format-date";
+import { readingMinutes } from "@lib/reading-time";
+
+export const getStaticPaths = async () => {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+};
+
+interface Props {
+  post: CollectionEntry<"blog">;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const minutes = readingMinutes(post.body ?? "");
+---
+
+<BaseLayout description={post.data.description} title={post.data.title}>
+  <article>
+    <header class="enter">
+      {
+        post.data.tags.length > 0 && (
+          <ul class="flex flex-wrap gap-1.5">
+            {post.data.tags.map((tag) => <li class="badge">{tag}</li>)}
+          </ul>
+        )
+      }
+
+      <h1 class="display-sm mt-5 max-w-[34ch]">{post.data.title}</h1>
+
+      <p class="lead mt-5 max-w-[62ch]">{post.data.description}</p>
+
+      <div class="meta mt-7 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-border pt-4">
+        <time datetime={post.data.pubDate.toISOString()}>
+          {formatLong(post.data.pubDate)}
+        </time>
+        <span aria-hidden="true" class="opacity-40">&bull;</span>
+        <span>{minutes} min read</span>
+        {
+          post.data.updatedDate && (
+            <>
+              <span aria-hidden="true" class="opacity-40">
+                &bull;
+              </span>
+              <span>Updated {formatLong(post.data.updatedDate)}</span>
+            </>
+          )
+        }
+      </div>
+    </header>
+
+    <div class="prose enter mt-12 max-w-[72ch]" style={{ "--enter-index": 1 }}>
+      <Content />
+    </div>
+  </article>
+
+  <nav aria-label="Post" class="mt-16">
+    <div class="section-head">
+      <a class="link inline-flex items-center gap-2" href="/">
+        <ArrowLeftIcon size={16} />
+        All posts
+      </a>
+    </div>
+  </nav>
+</BaseLayout>
