@@ -19,10 +19,24 @@ const nav = [
   { href: "/about/", label: "About" },
 ];
 
-const path = Astro.url.pathname;
-const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+/**
+ * Compare paths with trailing slashes stripped, so `/about` and `/about/` are
+ * the same route however the URL was reached.
+ */
+const normalize = (value: string) => value.replace(/\/+$/u, "") || "/";
+const path = normalize(Astro.url.pathname);
 
-const canonical = new URL(path, Astro.site);
+const isCurrent = (href: string) => {
+  const target = normalize(href);
+  // "/" is the blog index and posts live under /blog/, so a post marks Blog as
+  // the current section rather than leaving the nav with nothing highlighted.
+  if (target === "/") {
+    return path === "/" || path.startsWith("/blog");
+  }
+  return path === target || path.startsWith(`${target}/`);
+};
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
 ---
 

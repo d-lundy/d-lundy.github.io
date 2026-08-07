@@ -42,8 +42,10 @@ const ProfileCard = ({
         </div>
 
         <div className="flex min-w-0 flex-col gap-4">
+          {/* Keyed on the full paragraph rather than a truncation, which could
+              collide if two paragraphs ever opened the same way. */}
           {aboutMe.map((paragraph) => (
-            <p className="lead max-w-[62ch]" key={paragraph.slice(0, 24)}>
+            <p className="lead max-w-[62ch]" key={paragraph}>
               {paragraph}
             </p>
           ))}
