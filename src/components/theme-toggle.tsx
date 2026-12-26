@@ -25,17 +25,17 @@ const getSnapshot = () => document.documentElement.classList.contains("light");
 // Server render has no DOM; the pre-paint script corrects this before hydration.
 const getServerSnapshot = () => false;
 
+const toggle = () => {
+  const nowLight = document.documentElement.classList.toggle("light");
+  try {
+    localStorage.setItem(STORAGE_KEY, nowLight ? "light" : "dark");
+  } catch {
+    /* localStorage unavailable (private mode) - theme still applies for this page. */
+  }
+};
+
 const ThemeToggle = () => {
   const isLight = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-
-  const toggle = () => {
-    const nowLight = document.documentElement.classList.toggle("light");
-    try {
-      localStorage.setItem(STORAGE_KEY, nowLight ? "light" : "dark");
-    } catch {
-      /* localStorage unavailable (private mode) - theme still applies for this page. */
-    }
-  };
 
   return (
     <button

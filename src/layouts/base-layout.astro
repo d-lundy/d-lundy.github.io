@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from "@components/theme-toggle";
+
 import "@styles/global.css";
 
 interface Props {
@@ -93,19 +94,17 @@ const year = new Date().getFullYear();
       <header class="enter flex shrink-0 items-center justify-between gap-6 py-7 sm:gap-8">
         <nav aria-label="Primary">
           <ul class="flex items-center gap-6 sm:gap-8">
-            {
-              nav.map((item) => (
-                <li>
-                  <a
-                    aria-current={isCurrent(item.href) ? "page" : undefined}
-                    class="nav-link"
-                    href={item.href}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))
-            }
+            {nav.map((item) => (
+              <li>
+                <a
+                  aria-current={isCurrent(item.href) ? "page" : undefined}
+                  class="nav-link"
+                  href={item.href}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
 
@@ -116,7 +115,7 @@ const year = new Date().getFullYear();
         <slot />
       </main>
 
-      <footer class="shrink-0 border-t border-border py-7">
+      <footer class="border-border shrink-0 border-t py-7">
         <p class="meta">{year} Daniel Lundy</p>
       </footer>
     </div>

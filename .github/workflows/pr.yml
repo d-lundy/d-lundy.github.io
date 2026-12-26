@@ -13,28 +13,20 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v6
 
-      - name: Install pnpm
-        uses: pnpm/action-setup@v4
-
-      - name: Install Node
-        uses: actions/setup-node@v4
+      # Installs vp, Node and pnpm, then runs `vp install`, which also generates
+      # Astro's types. The Vite+ version comes from package.json.
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@v1.23.2
         with:
-          # Astro 7 requires >=22.12. 24 matches withastro/action's default and
-          # is comfortably past the Node release that strips TS types by default,
-          # which the .ts oxlint/oxfmt configs rely on.
-          node-version: 24
-          cache: pnpm
+          node-version: "24"
+          cache: true
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-
-      # `ultracite check` runs oxfmt (format), oxlint (lint) and tsgolint
-      # (type-check) in one pass - see options.typeAware in oxlint.config.ts.
+      # Format (oxfmt), lint (oxlint) and type-check (tsrs) in one pass.
       - name: Lint, format and type-check
-        run: pnpm run check
+        run: vp check
 
       - name: Build Astro site
-        run: pnpm run build
+        run: vp run build
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v4

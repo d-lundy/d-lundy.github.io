@@ -4,29 +4,25 @@
   "type": "module",
   "scripts": {
     "build": "astro build",
-    "check": "astro sync && ultracite check",
     "dev": "astro dev",
-    "fix": "astro sync && ultracite fix",
+    "prepare": "astro sync",
     "preview": "astro preview",
     "start": "astro dev",
     "sync": "astro sync"
   },
   "dependencies": {
-    "@astrojs/react": "^6.0.2",
+    "@astrojs/react": "^7.1.11",
     "@phosphor-icons/react": "^2.1.10",
-    "astro": "^7.2.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "astro": "^7.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
-    "oxfmt": "^0.62.0",
-    "oxlint": "^1.77.0",
-    "oxlint-tsgolint": "^7.0.2001",
-    "tailwindcss": "^4.3.3",
-    "ultracite": "^7.10.1"
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "vite-plus": "1.12.0"
   },
   "packageManager": "pnpm@11.20.0"
 }
