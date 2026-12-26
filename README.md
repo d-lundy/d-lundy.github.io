@@ -2,12 +2,14 @@
 
 Astro + React personal site. The home page is the writing index; `/about` carries the profile card.
 
-Install [pnpm](https://pnpm.io/installation) and then run:
+Install [Vite+](https://viteplus.dev/guide/) and then run:
 
 ```bash
-pnpm install
-pnpm run dev
+vp install
+vp run dev
 ```
+
+Astro does the serving and building, so use `vp run dev`, `vp run build` and `vp run preview`. Plain `vp dev` and `vp build` run Vite without Astro and do not work here.
 
 ## Writing a post
 
@@ -28,12 +30,14 @@ The schema lives in `src/content.config.ts` and the build fails on a frontmatter
 
 ## Checks
 
-Linting and formatting run through [Ultracite](https://www.ultracite.ai) over oxlint and oxfmt. `check` verifies formatting, lint rules and types in one pass (type-aware linting is enabled via `options.typeAware` in `oxlint.config.ts`, backed by `oxlint-tsgolint`); `fix` autofixes what it can:
+`vp check` verifies formatting, lint rules and types in one pass; `--fix` autofixes what it can. The rules live in `vite.config.ts`:
 
 ```bash
-pnpm run check
-pnpm run fix
+vp check
+vp check --fix
 ```
+
+Types inside `.astro` files are not checked, only `.ts` and `.tsx`. If content types look stale after a schema change, run `vp run sync`.
 
 ## Notes
 

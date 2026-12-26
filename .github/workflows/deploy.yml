@@ -18,14 +18,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v6
 
-      - name: Install and build with Astro
-        uses: withastro/action@v5
+      # Installs vp, Node and pnpm, then runs `vp install`, which also generates
+      # Astro's types. The Vite+ version comes from package.json.
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@v1.23.2
         with:
-          # No package-manager pin: the action detects pnpm from pnpm-lock.yaml,
-          # and the version comes from the packageManager field in package.json.
-          # Pinning pnpm@latest here would drift from that field on the next
-          # pnpm release and fail the build.
-          build-cmd: pnpm run build
+          node-version: "24"
+          cache: true
+
+      # `vp run build` calls `astro build`; plain `vp build` would skip Astro.
+      - name: Build Astro site
+        run: vp run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
 
   deploy:
     name: Deploy
