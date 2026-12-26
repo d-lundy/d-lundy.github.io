@@ -16,7 +16,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       # Installs vp, Node and pnpm, then runs `vp install`, which also generates
       # Astro's types. The Vite+ version comes from package.json.
